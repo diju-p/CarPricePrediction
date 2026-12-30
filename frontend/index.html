@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoWorth: used car price estimator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <b>AutoWorth</b>
+    <a href="#estimate">Estimate</a>
+    <a href="#history">Compare</a>
+    <a href="#model">Model</a>
+  </nav>
+
+  <!-- Hero with 3D car -->
+  <header>
+    <div id="stage" aria-label="Rotating 3D car. Drag to turn it."></div>
+    <h1>What is your car worth today?</h1>
+    <a class="btn" href="#estimate">Estimate my car</a>
+  </header>
+
+  <main>
+    <!-- Prediction form and result -->
+    <section id="estimate">
+      <h2>Car details</h2>
+      <div class="two">
+        <form class="card" id="form">
+          <label>Brand<select id="brand" required></select></label>
+          <label>Model<select id="model_name" required></select></label>
+          <label>Model year<input id="model_year" type="number" min="2003" max="2026" step="1" value="2016" required></label>
+          <p id="year-note" role="status"></p>
+          <label>Mileage (km)<input id="km_driven" type="number" min="0" max="1000000" value="50000" required></label>
+          <label>City
+            <input id="city" list="city-options" maxlength="80" value="Mumbai" required>
+            <datalist id="city-options"></datalist>
+          </label>
+          <label>Fuel type<select id="fuel_type" required></select></label>
+          <label>Transmission<select id="transmission" required></select></label>
+          <label>Previous owners<select id="number_of_owners" required></select></label>
+          <button class="btn" id="go" type="submit">Predict price</button>
+          <p id="error" role="alert"></p>
+        </form>
+
+        <div class="card tilt" id="result" aria-live="polite">
+          <p>Estimated resale price (India market)</p>
+          <div class="spin" id="spin"></div>
+          <div id="price">₹ —</div>
+          <p id="range">Enter the car details and select Predict price.</p>
+          <br>
+          <button class="btn" id="report" hidden>Download report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prediction history -->
+    <section id="history">
+      <h2>Compare your estimates</h2>
+      <div class="card scroll">
+        <table id="rows"></table>
+        <br>
+        <button class="btn" id="clear">Clear history</button>
+      </div>
+    </section>
+
+    <!-- Model dashboard -->
+    <section id="model">
+      <h2>Model performance</h2>
+      <div class="card scroll">
+        <table id="scores"></table>
+        <p id="note"></p>
+      </div>
+      <br>
+      <div class="two">
+        <div class="card">
+          <h3>Actual vs predicted</h3>
+          <canvas class="chart" id="scatter" width="640" height="420"></canvas>
+        </div>
+        <div class="card">
+          <h3>What affects price most</h3>
+          <canvas class="chart" id="bars" width="460" height="420"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts: the order matters -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/showroom.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
