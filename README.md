@@ -2,6 +2,12 @@
 
 Flask and scikit-learn web app that estimates Indian used-car listing prices directly in rupees.
 
+## Live demo
+
+Try the deployed app: **[Indian Used-Car Price Estimator](https://carpriceprediction-lbsg.onrender.com/)**
+
+The app runs on Render's free instance, which may take around 50 seconds to wake after being idle.
+
 ## Dataset
 
 `dataset/used_cars_india_2025.csv` contains 57,480 Indian used-car listings with make, model, year, kilometres driven, fuel, transmission, owners, city, and asking price. The dataset is published as CC0 on [Kaggle](https://www.kaggle.com/datasets/shashi0dev/indian-used-car-listings-57480-clean-records). Prices are already in INR; no currency conversion or live exchange-rate service is used.
