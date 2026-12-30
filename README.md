@@ -30,40 +30,11 @@ car-price-prediction/
 └── requirements.txt
 ```
 
-## Run on Windows (Python 3.12 or newer, PowerShell)
-
-    python -m venv venv
-    .\venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
-    python -m ml.train
-    python -m backend.app
-
-Open http://127.0.0.1:5000
 
 Flask serves both the backend and frontend. Training data includes listings through model year 2025. The form allows model year 2026, but 2026 estimates are extrapolated from 2025 data because the dataset contains no 2026 listings. Estimates use the selected city and are guides based on listed prices, not guaranteed sale prices.
 
 The frontend retains its interactive 3D car showroom, estimate form, comparison history, and model performance charts. Change the car details and select **Predict price** to get an INR estimate.
 
-If activation is blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-
-## API
-
-`POST /predict` accepts JSON fields `brand`, `model`, `model_year`, `km_driven`, `number_of_owners`, `fuel_type`, `transmission`, and `city`. Returned `price`, `low`, and `high` values are INR. The response includes `extrapolated: true` for a 2026 model-year request.
-
-## Deploy to GitHub and Render
-
-    git init
-    git add .
-    git commit -m "India used car price prediction app"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USERNAME/car-price-prediction.git
-    git push -u origin main
-
-Create the empty GitHub repository first. On Render choose New > Web Service, pick the repo, then:
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn backend.app:app`
-
-If you host the frontend elsewhere, set `API` in `frontend/index.html` to the Render URL and set `ALLOWED_ORIGINS` to the frontend URL.
 
 ## Limitations
 
